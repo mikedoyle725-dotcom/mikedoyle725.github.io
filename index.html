@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mike Doyle — Screenwriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080810;
+    --bg2: #0e0e1a;
+    --bg3: #13131f;
+    --gold: #c4a35a;
+    --gold-dim: #7a6336;
+    --cream: #e8e0d0;
+    --cream-dim: #9a9184;
+    --red: #8b2020;
+    --rule: rgba(196,163,90,0.2);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'Courier Prime', 'Courier New', monospace;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.4rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(8,8,16,0.95) 0%, transparent 100%);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .slug {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(5rem, 12vw, 10.5rem);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .hero-bio {
+    max-width: 540px;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--cream-dim);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.75s forwards;
+  }
+
+  .hero-credits {
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .credit-badge {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    border: 1px solid rgba(196,163,90,0.25);
+    padding: 0.45rem 0.9rem;
+  }
+
+  /* WORK SECTION */
+  section {
+    padding: 7rem 3rem;
+    position: relative;
+  }
+
+  section + section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 3rem;
+    right: 3rem;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 4rem;
+  }
+
+  .section-label span {
+    color: var(--gold);
+  }
+
+  /* SCRIPT CARDS */
+  .scripts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--rule);
+  }
+
+  .script-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .script-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.35s ease;
+  }
+
+  .script-card:hover { background: var(--bg2); }
+  .script-card:hover::before { height: 100%; }
+
+  .card-slug {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 1.2rem;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .card-format {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+
+  .card-logline {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--cream-dim);
+    margin-bottom: 1.8rem;
+    min-height: 80px;
+  }
+
+  .card-status {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    border-top: 1px solid var(--rule);
+    padding-top: 1.2rem;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+    margin-right: 0.6rem;
+  }
+
+  .read-link {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+
+  .read-link:hover { gap: 0.7rem; }
+  .read-link .arrow { font-size: 0.8rem; }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  .contact-heading em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .contact-details {
+    padding-top: 0.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .contact-value {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover { color: var(--gold); }
+
+  .contact-cta {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .contact-cta:hover { background: var(--cream); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-mono {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    section + section::before { left: 1.5rem; right: 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Mike Doyle</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="slug">Screenwriter &amp; Narrative Designer</p>
+  <h1 class="hero-name">Mike<br><em>Doyle</em></h1>
+  <p class="hero-title">San Diego &nbsp;/&nbsp; Feature &middot; Short &middot; Serialized</p>
+  <div class="hero-rule"></div>
+  <p class="hero-bio">
+    A decade developing character-driven stories across film, serialized content, and interactive media. Specializing in narrative systems built for emotional escalation, compulsive engagement, and long-form retention.
+  </p>
+  <div class="hero-credits">
+    <span class="credit-badge">Warner Bros.</span>
+    <span class="credit-badge">XYZ Films</span>
+    <span class="credit-badge">Mar Vista Entertainment</span>
+    <span class="credit-badge">1INMM Productions</span>
+    <span class="credit-badge">GameSoft</span>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label reveal"><span>01 /</span> &nbsp; Selected Work</p>
+
+  <div class="scripts-grid">
+
+    <!-- WITHORWITHOUT -->
+    <div class="script-card reveal">
+      <p class="card-slug">INT. SERIES — SHORT FILM</p>
+      <h2 class="card-title">With<br>Or<br>Without</h2>
+      <p class="card-format">Short · Thriller</p>
+      <p class="card-logline">Starring Milla Jovovich. A short thriller built on tension, escalation, and a premise that refuses to let you look away.</p>
+      <div class="card-status">
+        <span><span class="status-dot"></span>Produced</span>
+        <!-- Replace # with your script link or Coverfly URL -->
+        <a class="read-link" href="#" target="_blank">Read <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- SHADOW -->
+    <div class="script-card reveal">
+      <p class="card-slug">EXT. FEATURE — DRAMA / THRILLER</p>
+      <h2 class="card-title">Shadow</h2>
+      <p class="card-format">Feature · Drama-Thriller</p>
+      <p class="card-logline">Currently out to talent and production partners. A story of pursuit, identity, and the cost of disappearing into someone else's life.</p>
+      <div class="card-status">
+        <span><span class="status-dot"></span>Out to Talent</span>
+        <a class="read-link" href="#" target="_blank">Read <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- THE FEED -->
+    <div class="script-card reveal">
+      <p class="card-slug">EXT. FEATURE — THRILLER</p>
+      <h2 class="card-title">The<br>Feed</h2>
+      <p class="card-format">Feature · Thriller</p>
+      <p class="card-logline">Currently being shopped. A high-concept thriller that weaponizes the architecture of attention — who controls what we see controls everything.</p>
+      <div class="card-status">
+        <span><span class="status-dot"></span>In Market</span>
+        <a class="read-link" href="#" target="_blank">Read <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- THE ENIGMA GRID -->
+    <div class="script-card reveal">
+      <p class="card-slug">INT. SERIES — SERIALIZED SYSTEM</p>
+      <h2 class="card-title">The Enigma Grid</h2>
+      <p class="card-format">Serialized · Episodic System</p>
+      <p class="card-logline">A large-scale serialized story system engineered around layered reveals, emotional volatility, and cliffhanger architecture across a continuous episodic structure.</p>
+      <div class="card-status">
+        <span><span class="status-dot"></span>In Development</span>
+        <a class="read-link" href="#" target="_blank">Read <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal"><span>02 /</span> &nbsp; Contact</p>
+  <div class="contact-inner">
+    <div class="reveal">
+      <h2 class="contact-heading">Let's<br>make<br>something<br><em>urgent.</em></h2>
+    </div>
+    <div class="contact-details reveal">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <a class="contact-value" href="mailto:mikedoyle725@gmail.com">mikedoyle725@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Based in</span>
+        <span class="contact-value">San Diego, CA</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Available for</span>
+        <span class="contact-value" style="font-size:1rem; line-height:1.7; color: var(--cream-dim);">Feature &amp; short screenwriting, serialized narrative design, story consulting, adaptation, workshop collaboration</span>
+      </div>
+      <a class="contact-cta" href="mailto:mikedoyle725@gmail.com">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-mono">&copy; 2025 Mike Doyle</span>
+  <span class="footer-mono">Screenwriter &middot; Narrative Designer</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
